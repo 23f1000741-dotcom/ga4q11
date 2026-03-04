@@ -3,6 +3,12 @@ from pydantic import BaseModel
 from typing import List
 
 app = FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # allow all origins
+    allow_methods=["*"],  # allow all methods (GET, POST, OPTIONS)
+    allow_headers=["*"],
+)
 
 # Define the input format
 class SentimentRequest(BaseModel):
