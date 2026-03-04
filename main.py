@@ -7,6 +7,9 @@ app = FastAPI()
 # Define the input format
 class SentimentRequest(BaseModel):
     sentences: List[str]
+@app.get("/")
+def read_root():
+    return {"message": "Sentiment API is running"}
 def predict_sentiment(sentence: str) -> str:
     sentence = sentence.lower()
 
